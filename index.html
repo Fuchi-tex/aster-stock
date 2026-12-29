@@ -1,5 +1,16 @@
 <!DOCTYPE html>
 <html>
+<style>
+  @keyframes blink-red {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+  }
+  .csv-stale {
+    color: #dc2626 !important;       /* 紅字 */
+    background-color: #fee2e2 !important;
+    animation: blink-red 1s ease-in-out infinite;
+  }
+</style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -66,6 +77,15 @@
           var csvEl = document.getElementById('csvTimeArea');
           if (csvEl && package.csvUpdateTime) {
             csvEl.innerText = '📄 庫存資料時間：' + package.csvUpdateTime;
+
+          // 時間字串是台灣時間，明確指定 +08:00，避免在其他時區的裝置上判斷錯誤
+          var csvDate = new Date(package.csvUpdateTime.replace(/\//g, '-').replace(' ', 'T') + '+08:00');
+          var diffHours = (Date.now() - csvDate.getTime()) / (1000 * 60 * 60);
+
+          if (diffHours > 0) {
+            csvEl.classList.add('csv-stale');
+            csvEl.innerText = '⚠️ 庫存資料時間：' + package.csvUpdateTime + '（已超過 24 小時未更新）';
+            }
           }
         })
         .catch(err => {
