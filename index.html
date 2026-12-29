@@ -22,6 +22,9 @@
     <p id="updateTimeArea" class="text-xs text-emerald-600 bg-emerald-50 inline-block px-2.5 py-1 rounded-md mb-6 font-medium">
       正在載入最新資料庫時間...
     </p>
+    <p id="csvTimeArea" class="text-xs text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md font-medium">
+    📄 庫存資料時間：載入中...
+    </p>
 
     <div class="space-y-4">
       <div>
@@ -56,6 +59,11 @@
           cachedInventoryData = package.items; 
           if(package.updateTime) {
             document.getElementById('updateTimeArea').innerText = '⏰ 最後更新時間：' + package.updateTime;
+          }
+          // 新增：CSV 資料同步時間
+          var csvEl = document.getElementById('csvTimeArea');
+          if (csvEl && package.csvUpdateTime) {
+            csvEl.innerText = '📄 庫存資料時間：' + package.csvUpdateTime;
           }
         })
         .catch(err => {
