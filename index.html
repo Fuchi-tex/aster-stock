@@ -82,7 +82,7 @@
           var csvDate = new Date(package.csvUpdateTime.replace(/\//g, '-').replace(' ', 'T') + '+08:00');
           var diffHours = (Date.now() - csvDate.getTime()) / (1000 * 60 * 60);
 
-          if (diffHours > 0) {
+          if (diffHours > 24) {
             csvEl.classList.add('csv-stale');
             csvEl.innerText = '⚠️ 庫存資料時間：' + package.csvUpdateTime + '（已超過 24 小時未更新）';
             }
